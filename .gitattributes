@@ -1,0 +1,5 @@
+/bellcore/** -text linguist-vendored
+/portable/** -text linguist-generated
+/upstream/** -text
+/assets/** -text
+/compat/engine/** -text linguist-vendored

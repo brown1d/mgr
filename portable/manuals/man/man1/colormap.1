@@ -1,0 +1,11 @@
+.TH COLORMAP 1 "MGR Modern 0.7"
+.SH NAME
+colormap \- Read or update the indexed palette through MGR
+.SH SYNOPSIS
+.B colormap
+index [last | red green blue [max]]
+.SH DESCRIPTION
+Read or update the indexed palette through MGR. A lone dash loads whitespace-separated index and RGB rows from standard input. Intensities default to a maximum of 255.
+.SH SEE ALSO
+.BR mgr (1),
+.BR libmgr (3)

@@ -1,0 +1,41 @@
+.TH LIBMGR 3 "MGR Modern 0.7"
+.SH NAME
+libmgr \- communicate with an MGR terminal from C
+.SH SYNOPSIS
+.nf
+#include <mgr/client.h>
+cc client.c -lmgr
+.fi
+.SH DESCRIPTION
+The client library writes MGR escape sequences and reads terminal responses.
+Use a controlling terminal with TERM set to mgr. Calls share process-wide
+streams and terminal settings. Run one reader at a time.
+.SH EXAMPLE
+.nf
+#include <mgr/client.h>
+int main(void) {
+    if (!is_mgr_term()) return 1;
+    m_setup(M_FLUSH);
+    m_push(P_FLAGS);
+    m_setmode(M_ABS);
+    m_line(10, 10, 120, 80);
+    m_pop();
+    return 0;
+}
+.fi
+.SH FILES
+Set MGR_DATA to the directory containing hfont when using Hershey fonts
+from a relocated installation.
+.SH SEE ALSO
+.BR mgr (1),
+.BR m_getborder (3),
+.BR m_gethost (3)
+.SH BITMAP TRANSFERS
+.B m_bitload(x, y, width, height, data)
+writes a one-bit image into the window. Each row starts at a byte boundary,
+most significant bit first. For incremental writes use m_bitc_sendh,
+m_bitc_sendb and m_bitc_sent in sequence. Transfers use the terminal.
+For m_bitget, use bitmap zero to read the current pane. Each PTY has
+a four MiB reply queue. Drain each reply before sending another request.
+Use m_getdepth to distinguish monochrome from eight-bit indexed panes.
+With m_bitcld use a depth of one or eight and send byte-aligned rows.

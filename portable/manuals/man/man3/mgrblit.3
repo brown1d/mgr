@@ -1,0 +1,28 @@
+.TH MGRBLIT 3 "MGR Modern 0.7"
+.SH NAME
+bitmap, bit_blit, pixel, point, line, circle \- draw into monochrome memory bitmaps
+.SH SYNOPSIS
+.nf
+#include <mgr/blit.h>
+Bitmap *bitmap(int width, int height);
+void bit_blit(Bitmap *dst, int x, int y, int w, int h,
+              int op, const Bitmap *src, int sx, int sy);
+bool pixel(const Bitmap *map, int x, int y);
+cc draw.c -lbitblit -lm
+.fi
+.SH DESCRIPTION
+Each dimension must be 1 through 2048. Allocation returns a zeroed bitmap
+or NULL. Release it with free(3). Rows contain stride 32-bit words with
+the leftmost pixel in the most significant bit.
+The low four bits of op form a truth table indexed by twice the source bit
+plus the destination bit. Use 12 for copy, 6 for XOR, 0 for clear and 15
+for set. Copies are clipped and may overlap.
+.SH SEE ALSO
+.BR libmgr (3),
+.BR bitmap (5)
+.SH BITMAP FILES
+.B bitmap_read(FILE *in)
+returns a newly allocated one-bit bitmap or NULL on malformed or truncated input.
+It accepts yz, zz and xz headers.
+.B bitmap_write(FILE *out, const Bitmap *map)
+writes a byte-aligned yz bitmap and returns true on success.

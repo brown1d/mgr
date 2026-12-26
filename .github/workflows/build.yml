@@ -1,0 +1,33 @@
+name: Build and test
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  desktop:
+    strategy:
+      matrix:
+        os: [macos-15, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - if: runner.os == 'macOS'
+        run: |
+          test "$(uname -m)" = arm64
+          brew install sdl3
+      - if: runner.os == 'Linux'
+        uses: libsdl-org/setup-sdl@v1
+        with:
+          version: 3.2.16
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+      - run: cmake --build build --parallel
+      - run: ctest --test-dir build --output-on-failure
+      - run: cmake --install build --prefix "$PWD/stage"
+      - run: |
+          SDL_VIDEO_DRIVER=dummy ./stage/bin/mgr --test
+          SDL_VIDEO_DRIVER=dummy ./stage/bin/mgr-color --test-color
+      - if: runner.os == 'Linux'
+        run: |
+          python3 tools/prepare.py
+          git diff --exit-code -- bellcore portable
+          docker build -f Dockerfile.docs --output type=local,dest=build/html .
+          test -s build/html/mgr-color.1.html

@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+prefix=$(CDPATH='' cd -P "$(dirname "$0")/.." && pwd)
+export MGR_DATA="$prefix/share/mgr"
+export MANPATH="$MGR_DATA/man:${MANPATH:-}"
+export TEXFONTDESC="${TEXFONTDESC:-$MGR_DATA/fontdesc}"
+export XBDLIB="${XBDLIB:-$MGR_DATA/xbd}"
+exec "$prefix/libexec/mgr/${0##*/}" "$@"

@@ -1,0 +1,43 @@
+.TH MGR 1 "MGR Modern 0.7"
+.SH NAME
+mgr \- run the Bellcore MGR monochrome window system on SDL3
+.SH SYNOPSIS
+.B mgr
+.RB [ --demo " | " --interactive ]
+.SH DESCRIPTION
+Press a key at the opening screen to start a shell in an MGR window.
+The window manager sets TERM to mgr and searches its private client directory
+first. Use /usr/bin/cut for the system text utility inside MGR.
+Hold the left mouse button for window operations.
+Use Option-click on macOS or Alt-click on Linux for a middle click.
+.TP
+.B --demo
+Start the graphics demonstration.
+.TP
+.B --interactive
+Open Clock, Maze, Chess and mgreyes. Maze runs locally.
+.SH COLOR
+Run mgr-color to start the separate indexed color server.
+Both servers use the same clients and configuration.
+.SH FONTS
+Run
+.B mgrshowfont broadway-8x16 default-8x16
+to preview faces. Use loadfont with the path of a packaged bitmap font
+and a slot from 1 through 99. The terminal matches the basename in its
+compiled catalog and scales glyphs to 8 by 16 pixels.
+Use font 0 to restore the default.
+.SH ENVIRONMENT
+.TP
+.B MGR_SHELL
+Absolute path of the shell. Defaults to /bin/sh.
+.TP
+.B MGR_DATA
+Directory containing hfont, font, icon and engine. Set by the installed launcher.
+.SH LIMITATIONS
+The server implements a subset of the original protocol.
+Hardware framebuffers, privileged login operations and arbitrary file access
+from the terminal are unavailable. Some clients require additional replies.
+.SH SEE ALSO
+.BR libmgr (3),
+.BR mgrblit (3),
+.BR font (5)

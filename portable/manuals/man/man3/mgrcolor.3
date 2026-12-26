@@ -1,0 +1,27 @@
+.TH MGRCOLOR 3 "MGR Modern 0.7"
+.SH NAME
+mgrcolor \- indexed bitmap and palette library for MGR
+.SH SYNOPSIS
+.nf
+#include <mgr/color.h>
+Bitmap *bitmap_depth(int w, int h, int depth);
+uint8_t bitmap_value(const Bitmap *m, int x, int y);
+void bitmap_put(Bitmap *m, int x, int y, uint8_t value);
+void color_palette(uint32_t rgb[256]);
+int indexed_op(int operation, uint8_t foreground, uint8_t background);
+cc draw.c -lmgrcolor -lm
+.fi
+.SH DESCRIPTION
+Link the Color target alone for raster operations on both one-bit and
+eight-bit images. The BitBlit target provides the monochrome subset with
+the same symbol names. The stride is measured in 32-bit words.
+The leftmost pixel is the high byte of an indexed word.
+Use free to release an allocated bitmap.
+.PP
+Use indexed_op to supply foreground and background indices to point,
+line, circle, arc, ellipse and bit_blit. Copying a one-bit source to a
+color destination expands bits through those two indices.
+Color images store only indices. Preserve their palette separately.
+.SH SEE ALSO
+.BR mgr-color (1),
+.BR mgrblit (3)

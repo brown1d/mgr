@@ -1,0 +1,65 @@
+ak_eyes		Display the alternate Bellcore eyes demo. Move the mouse to change gaze and use Ctrl-C to quit.
+ascfnt	file	Convert an ASCII font file to binary on standard output.
+bdftomgr	[+ICxIL] basename	Read a monospaced BDF font on standard input and write an MGR font using the specified base name.
+bitmaptoc	file ...	Convert one-bit MGR bitmap files to C arrays of 32-bit words. Output symbols start with mgr_ and use the filename with punctuation replaced by underscores.
+chess		Play white against the bundled Python opponent. Middle-click a piece and its destination. Type q and Return to leave.
+client		Run the original message server discovery example.
+clock3		Draw the alternate Bellcore analog clock in the current window.
+colormap	index [last | red green blue [max]]	Read or update the indexed palette through MGR. A lone dash loads whitespace-separated index and RGB rows from standard input. Intensities default to a maximum of 255.
+do	[options] -ccommand icon1 icon2 [icon3]	Run the archived command server. This requires inter-window messaging. Use only with trusted local input.
+epsfilter	[-r]	Encode a monochrome MGR bitmap as Epson eight-dot raster data. Option -r reverses pixels. Read standard input and write standard output.
+ether	[--once]	Graph aggregate traffic on non-loopback network interfaces once per second. Use Ctrl-C to return. With --once print cumulative received and transmitted bytes.
+event		Exercise the libmgr keyboard and event reader in an MGR window.
+fade		Fade the current pane to palette entry zero in sixteen steps.
+fntasc	file	Convert a binary font to ASCII on standard output.
+fontinfo	file ...	Print the header fields of MGR bitmap fonts.
+ft2fnt	[cfont-text]	Convert a UNIX PC cfont ASCII export to a 96-glyph MGR bitmap font on standard output. Reads stdin by default. Export native UNIX PC binary fonts to text first.
+get_maps	[-f] [prefix]	Extract downloaded bitmaps from a monochrome movie on stdin. Files use a sequence number and dimensions. With -f write only the first screen image to the given path.
+half	command [arguments ...]	Start a command on a separate terminal using the half-window protocol.
+hfont	text	Draw short text at twelve angles using the Hershey vector font collection.
+hp_raster	[-r]	Encode a monochrome MGR bitmap as 300 dpi HP raster data. Option -r reverses pixels. Read standard input and write standard output.
+invert_color		Invert each RGB channel of the 256 MGR palette entries. Run again to restore the palette.
+ismgrterm		Exit successfully when TERM is mgr or starts with mgr-.
+lasergrafix	[-r]	Encode a monochrome MGR bitmap as centered LaserGrafix hexadecimal plot data. Option -r reverses pixels. Read standard input and write standard output.
+many	[count]	Exercise the original multiple-window protocol. Each alternate shares the parent PTY.
+menus	[directory]	Generate file and directory menus for the historical message tools. Linked menus require a more complete MGR server.
+mgr-color	[--demo | --interactive]	Run the MGR desktop with eight-bit indexed windows. The keyboard and mouse controls match mgr(1). Use colormap to inspect or edit the 256 palette entries. Use mgr for the separate monochrome server.
+mgreyes		Follow the mouse with a pair of pupils. Reshape the window to change their size. Type q to quit.
+mgrfont2vga	[file]	Convert an eight-pixel-wide MGR font to a 256-glyph VGA font on standard output. Omit the file to read standard input.
+mgrlock		Request a host session lock. Linux requires a desktop handling loginctl lock-session. macOS requires permission for System Events to send Control-Command-Q. Check that the OS actually locked before leaving.
+mgrmag	[-r] [scale]	Magnify a snapshot of the current MGR pane in a separate SDL window. Move the pointer to pan, scroll to zoom and click or press a key to close. Scale defaults to three.
+mgrstat	[--once]	Graph aggregate CPU utilization once per second. Use Ctrl-C to return. With --once print cumulative busy and idle ticks and exit.
+mless	[file ...]	Open the external less pager in another MGR window. Install less on the host first.
+mnew	[options] command [arguments ...]	Open a new MGR terminal and run a shell command. Use -x and -y for position, -w and -h for size in pixels and -f for the font slot. Pass only trusted shell arguments.
+mphoon_big	[-b] [-t interval]	Display the large moon image using the options described in mphoon(1).
+mphoon_small	[-b] [-t interval]	Display the small moon image using the options described in mphoon(1).
+mtx	[shells]	Multiplex one to six interactive text shells over a single MGR connection. The default is two. Focus a pane or press Ctrl-A and its number. Ctrl-A q closes the group. The child terminal type is dumb and escape bytes display as question marks.
+mvi	[file ...]	Open the external vi editor in another MGR window. Install vi on the host first.
+nonmgrterm		Exit successfully when the current terminal is outside MGR.
+overlay	on | off	Temporarily cover the current pane with an empty drawing layer. Turn it off to recover the saved raster and cursor. This uses MGR Modern mode 17.
+pbmstream	[-v] [command [args ...]]	Convert concatenated plain or raw PBM images into raw PBM. If supplied, run a command per image with its input on stdin. The first %d in each argument becomes the page number starting at one.
+pbmtoprt	[-v] [-p driver]	Convert a PBM image on standard input into historical printer bytes on standard output.
+pgmrawtomgr	[file ...]	Convert raw P5 grayscale images to MGR bitmap streams. Use a simple header without comments. With no files, read standard input.
+play_data	[--dump] [-s speed] [file]	Play big-endian monochrome MGR movie records using SDL3. Speed is a percentage and defaults to 100. With --dump write the last frame as an MGR bitmap. Input defaults to stdin.
+pnmstream	[-v] [command [args ...]]	Convert concatenated P1 through P6 images to raw P4 through P6. Arguments and page numbers work as in pbmstream.
+ppmrawtomgr	[file ...]	Convert raw P6 color images to MGR bitmap streams. Use a simple header without comments. With no files, read standard input.
+rmgr	[shells]	Start the MGR text multiplexer on this host. Run inside an existing MGR connection. Controls match mtx(1). This implementation omits socket services and session reattachment.
+rotate	[-r]	Read a one-bit MGR bitmap from standard input and write a clockwise quarter turn. Use -r to invert the output. Maximum dimensions are 2048 by 2048.
+screendump	[-r]	Write the current MGR pane to stdout in bitmap format. Indexed images store palette indices. Option -r inverts bits. Redirect output to a file or pipe.
+send	window-id	Send a file selection request to the original messaging demo.
+set_colormap		Initialize the first and last 24 palette entries using the original Sun palette tables through MGR.
+set_console		Follow logs readable by the current account using log stream on macOS or journalctl on Linux. Use Ctrl-C to stop. Kernel console routing stays unchanged.
+setcolormap2		Install the alternative Bellcore distribution palette with light and dark shades through MGR.
+show	[-r] [x [y]]	Display an MGR bitmap from stdin at pixel coordinates in the current window. Option -r reverses the bits. Eight-bit input needs mgr-color.
+shrink	[threshold]	Reduce a monochrome movie from stdin to half size on stdout. A two-by-two block turns black when at least threshold pixels are black. The default is two.
+shrink_map	[threshold]	Reduce a monochrome MGR bitmap from stdin to half size on stdout using a threshold from one to four. The default is two.
+snap	[-r]	Capture the current MGR pane as in screendump(1).
+test_menu		Exercise terminal menus and event delivery. Move right to follow a linked submenu and left to return.
+test_rop		Compare source, destination and result for sixteen raster operations. Press Return to advance.
+time_it	[file]	Print elapsed time between the first and last movie timestamps in seconds. Input defaults to stdin.
+tjfilter	[-r]	Encode a monochrome MGR bitmap for a 640-dot ThinkJet. Automatically rotate a wide image that fits after rotation. Option -r reverses pixels.
+trans		Send a 48 by 34 bitmap and read it back. Exit successfully if all 204 bytes match.
+vgafont2mgr	file	Convert a VGA file containing 256 eight-pixel-wide glyphs to an MGR font on standard output.
+widths	name encoding	Read a Hershey font from standard input and emit groff width data. Use iso for the Latin mapping or special for symbols.
+xbm2mgricon		Write the embedded 32 by 32 example X bitmap to tex-vf in the current directory. An existing file with that name is overwritten.
+zoom	[-r] [scale]	Open the interactive pane magnifier described in mgrmag(1).

@@ -1,0 +1,11 @@
+/build*/
+/reference/
+.DS_Store
+/dist/
+__pycache__/
+
+# Finder conflict copies
+/src/* 2.*
+/tests/* 2.*
+/compat/* 2.*
+/tools/* 2.*

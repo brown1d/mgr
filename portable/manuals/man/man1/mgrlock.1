@@ -1,0 +1,11 @@
+.TH MGRLOCK 1 "MGR Modern 0.7"
+.SH NAME
+mgrlock \- Request a host session lock
+.SH SYNOPSIS
+.B mgrlock
+
+.SH DESCRIPTION
+Request a host session lock. Linux requires a desktop handling loginctl lock-session. macOS requires permission for System Events to send Control-Command-Q. Check that the OS actually locked before leaving.
+.SH SEE ALSO
+.BR mgr (1),
+.BR libmgr (3)

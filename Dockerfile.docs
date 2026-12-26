@@ -1,0 +1,10 @@
+FROM docker.io/library/debian:13-slim AS render
+RUN apt-get update && apt-get install -y --no-install-recommends python3 mandoc && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY upstream/mgrsrc-0.69.tgz upstream/
+COPY man/ man/
+COPY tools/docs.py tools/
+COPY COPYRIGHT /out/
+RUN python3 tools/docs.py /out --html && test -s /out/index.html && test -s /out/mgr.1.html
+FROM scratch AS docs
+COPY --from=render /out/ /

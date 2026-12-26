@@ -1,0 +1,9 @@
+prefix=${pcfiledir}/../..
+libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
+includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
+
+Name: MGR Color
+Description: Bellcore MGR client and indexed color bitmap libraries
+Version: @PROJECT_VERSION@
+Libs: -L${libdir} -lmgr -lmgrcolor -lm
+Cflags: -I${includedir}
