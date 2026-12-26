@@ -3,16 +3,12 @@ set(lib ${bellcore}/libmgr)
 set(clients ${orig}/compat)
 set(port ${clients}/portable)
 set_target_properties(mgr_client PROPERTIES OUTPUT_NAME mgr)
-# This server only reads packaged icons by name. Keep transfers on the PTY.
+# The original parser scans five fields but checked for four.
 file(READ "${lib}/m_getpalette.c" palette)
 string(REPLACE "== 4" "== 5" palette "${palette}")
 file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/palette.c" "${palette}")
-file(READ "${lib}/m_bitc_send.c" transfer)
-string(REPLACE "(bytesleft > SMALLBMPSIZE && m_localsrv())? MBS_BYFILE: MBS_BYTTY"
-  "MBS_BYTTY" transfer "${transfer}")
-file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/transfer.c" "${transfer}")
 target_sources(mgr_client PRIVATE src/bitload.c
-  ${orig}/compat/libmgr/hfont.c transfer.c ${lib}/m_bitfile.c ${lib}/m_getborder.c
+  ${orig}/compat/libmgr/hfont.c ${lib}/m_bitfile.c ${lib}/m_getborder.c
   ${lib}/m_getdepth.c ${lib}/m_getfontid.c ${lib}/m_getfontn.c ${lib}/m_gethost.c
   palette.c ${lib}/m_localsrv.c)
 target_compile_definitions(mgr_client PRIVATE HFONTROOT="${CMAKE_INSTALL_FULL_DATADIR}/mgr" HFONTDIR="${orig}/hfont")

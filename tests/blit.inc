@@ -161,6 +161,11 @@ static int color_test(void) {
     free(copy);
     fclose(fp);
     finish(&p);
+    Pane big = {.cols = 80, .rows = 24, .fd = -1};
+    const char full[] = "\0337S\0331,2048,2048,8B\0331,2047,2047,93O\0331,4194304,0U";
+    consume(&big, full, sizeof full - 1);
+    CHECK(big.pending == 4194304 && big.large && big.large[4194303] == 93);
+    finish(&big);
     return 0;
 }
 #endif

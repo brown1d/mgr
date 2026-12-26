@@ -14,7 +14,7 @@ case '0': case '1': case '2': case '3': case '4':
 	      {
 	      int n = W(esc)[W(esc_cnt)];
 
-	      if(n > 99999 || n < -99999){ p->bad=true; break; }
+	      if(n > 999999 || n < -999999){ p->bad=true; break; }
  if(n >= 0)
 		 n = n*10 + (c - '0');
 	      else

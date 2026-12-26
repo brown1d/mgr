@@ -1003,12 +1003,14 @@ static void accept_byte(Pane *p, unsigned char c) {
         if (c < 32 || c >= 127)
             return;
         if (p->tw && p->col >= p->tx + p->tw) {
+            p->positioned = false;
             p->col = p->tx;
             advance(p);
         }
         if (p->col == p->cols) {
             if (p->state.nowrap)
                 return;
+            p->positioned = false;
             p->col = 0;
             advance(p);
         }

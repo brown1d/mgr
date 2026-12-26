@@ -47,7 +47,7 @@ with tarfile.open(archive) as tar:
     parser = tar.extractfile("src/mgr/put_window.c").read().decode()
 fields = parser[parser.index("case '0': case '1'"):parser.index('case E_NULL:')]
 # Bound arithmetic before the original decimal conversion, and reject extra fields.
-fields = fields.replace("if(n >= 0)", "if(n > 99999 || n < -99999){ p->bad=true; break; }\n if(n >= 0)")
+fields = fields.replace("if(n >= 0)", "if(n > 999999 || n < -999999){ p->bad=true; break; }\n if(n >= 0)")
 fields = fields.replace("W(esc_cnt)++;", "W(esc_cnt)++; else p->bad=true;")
 output.with_name('escape.inc').write_text(parser[:parser.index('case ESC :')].split('/* Terminal emulator')[0]+'\n'+fields)
 
