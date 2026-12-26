@@ -308,7 +308,9 @@ The additional bitmap faces are from
 [mgrusr-morefonts-0.69.tgz](https://www.hack.org/~mc/mgr/mgrusr-morefonts-0.69.tgz).
 The import checks both user archives against their SHA-256 digests.
 The original source archive includes case-sensitive paths. The extractor
-adds -uppercase to Misc, Movie and Pixrect in bellcore/ to preserve case distinctions on macOS. Inspect a single file on any filesystem with
+adds -uppercase to Misc, Movie and Pixrect in bellcore/ to preserve case distinctions on macOS.
+The two original Pixrect files Sun.c and sun.c appear as Sun.c and
+sun-lowercase.c. The archive preserves every original name. Inspect a single file on any filesystem with
 
 ```sh
 tar -xOf upstream/mgrsrc-0.69.tgz src/mgr/put_window.c | less

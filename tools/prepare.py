@@ -29,9 +29,20 @@ with tempfile.TemporaryDirectory() as temp:
                 raise ValueError(path)
             parts = [part + '-uppercase' if part in ('Movie', 'Misc', 'Pixrect') else part
                      for part in path.parts]
+            # Pixrect has two different C files that differ only in capitalization.
+            if member.name == 'src/libbitblit/Pixrect/sun.c':
+                parts[-1] = 'sun-lowercase.c'
             target = root / 'bellcore' / Path(*parts)
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(tar.extractfile(member).read())
+        alias = tar.getmember('src/libbitblit/freebsd')
+        if not alias.issym() or alias.linkname != 'linux':
+            raise ValueError(alias.name)
+        link = root / 'bellcore' / alias.name
+        if not link.is_symlink():
+            link.symlink_to(alias.linkname, target_is_directory=True)
+        if link.resolve() != (link.parent / 'linux').resolve():
+            raise ValueError(link)
     for item in work.iterdir():
         if item.name in ('doc', 'MGR-HOWTO.txt', 'src'):
             continue

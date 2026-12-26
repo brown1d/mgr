@@ -29,5 +29,6 @@ jobs:
         run: |
           python3 tools/prepare.py
           git diff --exit-code -- bellcore portable
+          test -z "$(git status --porcelain -- bellcore portable)"
           docker build -f Dockerfile.docs --output type=local,dest=build/html .
           test -s build/html/mgr-color.1.html
